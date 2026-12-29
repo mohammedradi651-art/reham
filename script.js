@@ -3,52 +3,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const WHATSAPP_NUMBER = '966920000000';
 
   function buildWhatsappMessage({
-    destination = 'غير محدد',
-    service = 'باقة سياحية',
-    guests = '2',
-    date = 'أقرب موعد متاح',
+    from = 'صنعاء',
+    to = 'الرياض',
+    guests = '1 راكب',
+    date = 'أقرب رحلة متاحة',
   }) {
-    return `السلام عليكم، أرغب بحجز هذه الرحلة عبر ريهام اكسبريس للنقل الدولي:
-الوجهة: ${destination}
-نوع الخدمة: ${service}
-عدد المسافرين: ${guests}
+    return `السلام عليكم، أرغب بحجز رحلة نقل دولي عبر ريهام اكسبريس:
+من: ${from}
+إلى: ${to}
+عدد الركاب: ${guests}
 تاريخ السفر: ${date}
-أرجو تزويدي بالتفاصيل والأسعار.`;
-  }
-
-  function getWhatsappUrl(message) {
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+أرجو تزويدي بموعد الانطلاق وسعر التذكرة.`;
   }
 
   function openWhatsapp(params) {
     const msg = buildWhatsappMessage(params);
-    window.open(getWhatsappUrl(msg), '_blank', 'noopener');
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
+      '_blank',
+      'noopener'
+    );
   }
 
-  // 1. تأثير الهيدر عند التمرير + تفعيل الرابط النشط
-  const navbar = document.getElementById('navbar');
-  const sections = document.querySelectorAll('section[id]');
-  const navAnchors = document.querySelectorAll('.nav-link');
-
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
-
-    const pos = window.scrollY + 150;
-    sections.forEach((sec) => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      const id = sec.getAttribute('id');
-      if (pos >= top && pos < top + height) {
-        navAnchors.forEach((a) => {
-          a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
-        });
-      }
-    });
-  });
-
-  // 2. قائمة الجوال
+  // 1. قائمة الجوال وتفعيل الرابط النشط
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-link');
 
   function closeMobileMenu() {
     navLinks.classList.remove('open');
@@ -66,134 +47,49 @@ document.addEventListener('DOMContentLoaded', () => {
     item.addEventListener('click', closeMobileMenu);
   });
 
-  // 3. فلترة الوجهات السياحية
-  const filterBtns = document.querySelectorAll('.pill-btn');
-  const posterCards = document.querySelectorAll('.poster-card');
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-
-      posterCards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('hidden', !match);
-      });
+  window.addEventListener('scroll', () => {
+    const pos = window.scrollY + 140;
+    sections.forEach((sec) => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      const id = sec.getAttribute('id');
+      if (pos >= top && pos < top + height) {
+        navAnchors.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+        });
+      }
     });
   });
 
-  // 4. شريط الطلب السريع العائم
+  // 2. نموذج الحجز السريع (من اليمن إلى السعودية)
   const quickBookForm = document.getElementById('quickBookForm');
   quickBookForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const destination = document.getElementById('qbDestination').value.trim();
-    const service = document.getElementById('qbService').value;
-    const date = document.getElementById('qbDate').value || 'أقرب موعد متاح';
-    const guests = document.getElementById('qbGuests').value || '2';
+    const from = document.getElementById('qbFrom').value;
+    const to = document.getElementById('qbTo').value;
+    const date = document.getElementById('qbDate').value || 'أقرب رحلة متاحة';
+    const guests = document.getElementById('qbGuests').value;
 
-    openWhatsapp({ destination, service, guests, date });
+    openWhatsapp({ from, to, guests, date });
   });
 
-  // 5. أزرار الحجز المباشر عبر واتساب (الباقات والخدمات)
-  document.querySelectorAll('.whatsapp-book-btn').forEach((btn) => {
+  // 3. أزرار حجز خطوط الرحلات المباشرة
+  document.querySelectorAll('.route-book-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       openWhatsapp({
-        destination: btn.dataset.destination,
-        service: btn.dataset.service || 'باقة سياحية',
+        from: btn.dataset.from,
+        to: btn.dataset.to,
       });
     });
   });
 
-  // 6. نافذة تفاصيل الوجهة + تخصيص التاريخ والمسافرين + نسخ الرسالة
-  const tripModal = document.getElementById('tripModal');
-  const closeModalBtn = document.getElementById('closeModal');
-  const modalImg = document.getElementById('modalImg');
-  const modalCountry = document.getElementById('modalCountry');
-  const modalDuration = document.getElementById('modalDuration');
-  const modalPrice = document.getElementById('modalPrice');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalDesc = document.getElementById('modalDesc');
-  const modalGuests = document.getElementById('modalGuests');
-  const modalDate = document.getElementById('modalDate');
-  const modalWhatsappBtn = document.getElementById('modalWhatsappBtn');
-  const copyBookingBtn = document.getElementById('copyBookingBtn');
-  const toast = document.getElementById('toast');
-
-  let activeTrip = { title: '', service: 'باقة سياحية' };
-  let toastTimer;
-
-  function showToast(text) {
-    clearTimeout(toastTimer);
-    toast.textContent = text;
-    toast.classList.remove('hidden');
-    toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
-  }
-
-  function syncModalWhatsappLink() {
-    const msg = buildWhatsappMessage({
-      destination: activeTrip.title,
-      service: activeTrip.service,
-      guests: modalGuests.value || '2',
-      date: modalDate.value || 'أقرب موعد متاح',
-    });
-    modalWhatsappBtn.href = getWhatsappUrl(msg);
-    return msg;
-  }
-
-  document.querySelectorAll('.open-details-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const { title, country, price, duration, service, img, desc } = btn.dataset;
-      activeTrip = { title: `${title} - ${country}`, service };
-
-      modalImg.src = img;
-      modalImg.alt = title;
-      modalCountry.textContent = country;
-      modalDuration.textContent = duration;
-      modalPrice.textContent = price;
-      modalTitle.textContent = title;
-      modalDesc.textContent = desc;
-
-      syncModalWhatsappLink();
-      tripModal.classList.remove('hidden');
-    });
-  });
-
-  modalGuests.addEventListener('input', syncModalWhatsappLink);
-  modalDate.addEventListener('change', syncModalWhatsappLink);
-
-  function closeModal() {
-    tripModal.classList.add('hidden');
-  }
-
-  closeModalBtn.addEventListener('click', closeModal);
-  tripModal.addEventListener('click', (e) => {
-    if (e.target === tripModal) closeModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !tripModal.classList.contains('hidden')) {
-      closeModal();
-    }
-  });
-
-  copyBookingBtn.addEventListener('click', async () => {
-    const msg = syncModalWhatsappLink();
-    try {
-      await navigator.clipboard.writeText(msg);
-      showToast('تم نسخ رسالة الحجز بنجاح!');
-    } catch {
-      showToast('تعذر النسخ التلقائي، يمكنك الإرسال مباشرة عبر واتساب.');
-    }
-  });
-
-  // 7. تقويم اختيار التاريخ المخصص ضمن الواجهة
+  // 4. تقويم اختيار التاريخ المخصص ضمن الواجهة
   const calendarPopover = document.getElementById('calendarPopover');
   const calMonthLabel = document.getElementById('calMonthLabel');
   const calDays = document.getElementById('calDays');
   const calPrev = document.getElementById('calPrev');
   const calNext = document.getElementById('calNext');
-  const dateInputs = document.querySelectorAll('.custom-date-input');
+  const dateInput = document.getElementById('qbDate');
 
   const ARABIC_MONTHS = [
     'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
@@ -205,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let viewYear = today.getFullYear();
   let viewMonth = today.getMonth();
-  let activeDateInput = null;
 
   function renderCalendar() {
     calMonthLabel.textContent = `${ARABIC_MONTHS[viewMonth]} ${viewYear}`;
@@ -213,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const firstDay = new Date(viewYear, viewMonth, 1).getDay();
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-    const selectedStr = activeDateInput ? activeDateInput.dataset.iso || '' : '';
+    const selectedStr = dateInput.dataset.iso || '';
 
     for (let i = 0; i < firstDay; i++) {
       const empty = document.createElement('span');
@@ -240,10 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       btn.addEventListener('click', () => {
-        if (!activeDateInput) return;
-        activeDateInput.dataset.iso = iso;
-        activeDateInput.value = `${day} ${ARABIC_MONTHS[viewMonth]} ${viewYear}`;
-        activeDateInput.dispatchEvent(new Event('change', { bubbles: true }));
+        dateInput.dataset.iso = iso;
+        dateInput.value = `${day} ${ARABIC_MONTHS[viewMonth]} ${viewYear}`;
         closeCalendar();
       });
 
@@ -251,8 +144,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function positionCalendar(input) {
-    const rect = input.getBoundingClientRect();
+  function positionCalendar() {
+    const rect = dateInput.getBoundingClientRect();
     const popW = 310;
     const popH = 320;
     let left = rect.right - popW;
@@ -270,10 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
     calendarPopover.style.top = `${top}px`;
   }
 
-  function openCalendar(input) {
-    activeDateInput = input;
-    if (input.dataset.iso) {
-      const [y, m] = input.dataset.iso.split('-').map(Number);
+  function openCalendar() {
+    if (dateInput.dataset.iso) {
+      const [y, m] = dateInput.dataset.iso.split('-').map(Number);
       viewYear = y;
       viewMonth = m - 1;
     } else {
@@ -282,19 +174,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     renderCalendar();
     calendarPopover.classList.remove('hidden');
-    positionCalendar(input);
+    positionCalendar();
   }
 
   function closeCalendar() {
     calendarPopover.classList.add('hidden');
-    activeDateInput = null;
   }
 
-  dateInputs.forEach((input) => {
-    input.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openCalendar(input);
-    });
+  dateInput.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openCalendar();
   });
 
   calPrev.addEventListener('click', (e) => {
