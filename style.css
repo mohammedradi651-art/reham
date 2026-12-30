@@ -854,8 +854,8 @@ select {
   background: var(--navy-deep);
   border-top: 2px solid var(--gold);
   color: rgba(255, 255, 255, 0.78);
-  padding-top: 3.2rem;
-  padding-bottom: 5.5rem;
+  padding-top: 2.8rem;
+  padding-bottom: 1.8rem;
 }
 
 .footer-grid {
@@ -979,6 +979,30 @@ select {
   align-items: center;
   justify-content: center;
   transition: all 0.25s ease;
+}
+
+.footer-dev {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.footer-dev strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.footer-dev a {
+  color: var(--white);
+  font-weight: 500;
 }
 
 /* زر واتساب العائم */
