@@ -252,6 +252,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       slide.querySelector('.city-from').textContent = fromCity;
       slide.querySelector('.city-to').textContent = toCity;
+      slide.querySelector('.route-note').textContent =
+        `رحلة مباشرة من ${fromCity} إلى ${toCity} عبر حافلات VIP مريحة ومكيفة.`;
       const btn = slide.querySelector('.route-book-btn');
       btn.dataset.from = fromCity;
       btn.dataset.to = toCity;

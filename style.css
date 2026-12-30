@@ -555,16 +555,34 @@ select {
 .carousel-slide {
   flex: 0 0 100%;
   scroll-snap-align: center;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 4;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 2px solid transparent;
-  background: var(--navy-deep);
+  background: transparent;
   box-shadow: var(--shadow-soft);
   cursor: pointer;
   transform: scale(0.9);
   opacity: 0.55;
   transition: transform 0.32s ease, opacity 0.32s ease, border-color 0.32s ease;
+}
+
+#photosTrack .carousel-slide {
+  aspect-ratio: 4 / 3;
+}
+
+#videosTrack .carousel-slide {
+  aspect-ratio: 3 / 4;
+}
+
+@media (min-width: 820px) {
+  #photosTrack .carousel-slide {
+    flex: 0 0 420px;
+  }
+
+  #videosTrack .carousel-slide {
+    flex: 0 0 310px;
+  }
 }
 
 .carousel-slide.is-active {
