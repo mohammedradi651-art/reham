@@ -61,14 +61,115 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. نموذج الحجز السريع (من اليمن إلى السعودية)
+  // 2. نموذج الحجز السريع (عكس الاتجاه + مدن اليمن والسعودية + كتابة اختيارية)
+  const YEMEN_CITIES = ['صنعاء', 'عدن', 'تعز', 'المكلا', 'سيئون', 'مأرب'];
+  const SAUDI_CITIES = [
+    'الرياض',
+    'جدة',
+    'مكة المكرمة',
+    'الدمام',
+    'نجران',
+    'أبها / خميس مشيط',
+    'القصيم',
+    'تبوك',
+  ];
+
+  const qbFrom = document.getElementById('qbFrom');
+  const qbTo = document.getElementById('qbTo');
+  const qbFromCustom = document.getElementById('qbFromCustom');
+  const qbToCustom = document.getElementById('qbToCustom');
+  const qbFromLabel = document.getElementById('qbFromLabel');
+  const qbToLabel = document.getElementById('qbToLabel');
+  const qbGuests = document.getElementById('qbGuests');
+  const qbGuestsCustom = document.getElementById('qbGuestsCustom');
+  const directionLabel = document.getElementById('directionLabel');
+  const swapDirectionBtn = document.getElementById('swapDirectionBtn');
   const quickBookForm = document.getElementById('quickBookForm');
+
+  let isYemenToSaudi = true;
+
+  function populateCitySelect(selectEl, cities) {
+    selectEl.innerHTML = '';
+    cities.forEach((city) => {
+      const opt = document.createElement('option');
+      opt.value = city;
+      opt.textContent = city;
+      selectEl.appendChild(opt);
+    });
+    const customOpt = document.createElement('option');
+    customOpt.value = '__custom__';
+    customOpt.textContent = 'أخرى (اكتب المدينة يدوياً)';
+    selectEl.appendChild(customOpt);
+  }
+
+  function toggleCustomInput(selectEl, inputEl) {
+    const isCustom = selectEl.value === '__custom__';
+    inputEl.classList.toggle('hidden', !isCustom);
+    inputEl.required = isCustom;
+    if (isCustom) inputEl.focus();
+  }
+
+  function renderDirection() {
+    if (isYemenToSaudi) {
+      directionLabel.textContent = 'اتجاه الرحلة: من اليمن إلى السعودية';
+      qbFromLabel.textContent = 'مدينة المغادرة (اليمن)';
+      qbToLabel.textContent = 'مدينة الوصول (السعودية)';
+      populateCitySelect(qbFrom, YEMEN_CITIES);
+      populateCitySelect(qbTo, SAUDI_CITIES);
+    } else {
+      directionLabel.textContent = 'اتجاه الرحلة: من السعودية إلى اليمن';
+      qbFromLabel.textContent = 'مدينة المغادرة (السعودية)';
+      qbToLabel.textContent = 'مدينة الوصول (اليمن)';
+      populateCitySelect(qbFrom, SAUDI_CITIES);
+      populateCitySelect(qbTo, YEMEN_CITIES);
+    }
+    toggleCustomInput(qbFrom, qbFromCustom);
+    toggleCustomInput(qbTo, qbToCustom);
+    syncRouteSlidesDirection();
+  }
+
+  function syncRouteSlidesDirection() {
+    const routesHeading = document.getElementById('routesHeading');
+    if (routesHeading) {
+      routesHeading.textContent = isYemenToSaudi
+        ? 'أبرز خطوط النقل من اليمن إلى السعودية'
+        : 'أبرز خطوط النقل من السعودية إلى اليمن';
+    }
+
+    document.querySelectorAll('.route-slide').forEach((slide) => {
+      const yemen = slide.dataset.yemen;
+      const saudi = slide.dataset.saudi;
+      const fromCity = isYemenToSaudi ? yemen : saudi;
+      const toCity = isYemenToSaudi ? saudi : yemen;
+
+      slide.querySelector('.city-from').textContent = fromCity;
+      slide.querySelector('.city-to').textContent = toCity;
+      const btn = slide.querySelector('.route-book-btn');
+      btn.dataset.from = fromCity;
+      btn.dataset.to = toCity;
+    });
+  }
+
+  qbFrom.addEventListener('change', () => toggleCustomInput(qbFrom, qbFromCustom));
+  qbTo.addEventListener('change', () => toggleCustomInput(qbTo, qbToCustom));
+  qbGuests.addEventListener('change', () => toggleCustomInput(qbGuests, qbGuestsCustom));
+
+  swapDirectionBtn.addEventListener('click', () => {
+    isYemenToSaudi = !isYemenToSaudi;
+    renderDirection();
+  });
+
+  renderDirection();
+
   quickBookForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const from = document.getElementById('qbFrom').value;
-    const to = document.getElementById('qbTo').value;
+    const from = qbFrom.value === '__custom__' ? qbFromCustom.value.trim() : qbFrom.value;
+    const to = qbTo.value === '__custom__' ? qbToCustom.value.trim() : qbTo.value;
     const date = document.getElementById('qbDate').value || 'أقرب رحلة متاحة';
-    const guests = document.getElementById('qbGuests').value;
+    const guests =
+      qbGuests.value === '__custom__'
+        ? qbGuestsCustom.value.trim() || '1 راكب'
+        : qbGuests.value;
 
     openWhatsapp({ from, to, guests, date });
   });
@@ -146,8 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function positionCalendar() {
     const rect = dateInput.getBoundingClientRect();
-    const popW = 310;
-    const popH = 320;
+    const popW = Math.min(360, window.innerWidth - 24);
+    const popH = 330;
     let left = rect.right - popW;
     if (left < 12) left = 12;
     if (left + popW > window.innerWidth - 12) {
@@ -332,10 +433,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  initCarousel('routesTrack', 5000);
   initCarousel('photosTrack', 3000);
   initCarousel('videosTrack', 0);
 
-  // نافذة المعاينة المكبرة عند الضغط على العنصر النشط
+  // نافذة المعاينة المكبرة عند الضغط على الصور أو الفيديوهات النشطة
   const mediaLightbox = document.getElementById('mediaLightbox');
   const lightboxContent = document.getElementById('lightboxContent');
   const lightboxClose = document.getElementById('lightboxClose');
@@ -345,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxContent.innerHTML = '';
   }
 
-  document.querySelectorAll('.carousel-slide').forEach((slide) => {
+  document.querySelectorAll('#photosTrack .carousel-slide, #videosTrack .carousel-slide').forEach((slide) => {
     slide.addEventListener('click', () => {
       if (!slide.classList.contains('is-active')) {
         slide.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });

@@ -82,30 +82,40 @@
 
       <!-- نموذج الحجز السريع -->
       <form class="booking-bar" id="quickBookForm">
+        <div class="direction-switch">
+          <span class="direction-label" id="directionLabel">اتجاه الرحلة: من اليمن إلى السعودية</span>
+          <button type="button" class="swap-btn" id="swapDirectionBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            <span>عكس الاتجاه</span>
+          </button>
+        </div>
+
         <div class="booking-bar-fields">
           <div class="bb-field">
-            <label for="qbFrom">مدينة المغادرة (اليمن)</label>
-            <select id="qbFrom" required>
-              <option value="صنعاء">صنعاء</option>
-              <option value="عدن">عدن</option>
-              <option value="تعز">تعز</option>
-              <option value="المكلا - حضرموت">المكلا - حضرموت</option>
-              <option value="إب">إب</option>
-              <option value="مأرب">مأرب</option>
-              <option value="الحديدة">الحديدة</option>
-            </select>
+            <label for="qbFrom" id="qbFromLabel">مدينة المغادرة (اليمن)</label>
+            <select id="qbFrom" required></select>
+            <input
+              type="text"
+              id="qbFromCustom"
+              class="custom-text-input hidden"
+              placeholder="اكتب اسم المدينة..."
+            />
           </div>
 
           <div class="bb-field">
-            <label for="qbTo">مدينة الوصول (السعودية)</label>
-            <select id="qbTo" required>
-              <option value="الرياض">الرياض</option>
-              <option value="جدة">جدة</option>
-              <option value="مكة المكرمة">مكة المكرمة</option>
-              <option value="الدمام">الدمام</option>
-              <option value="المدينة المنورة">المدينة المنورة</option>
-              <option value="أبها / خميس مشيط">أبها / خميس مشيط</option>
-            </select>
+            <label for="qbTo" id="qbToLabel">مدينة الوصول (السعودية)</label>
+            <select id="qbTo" required></select>
+            <input
+              type="text"
+              id="qbToCustom"
+              class="custom-text-input hidden"
+              placeholder="اكتب اسم المدينة..."
+            />
           </div>
 
           <div class="bb-field">
@@ -134,8 +144,14 @@
               <option value="2 ركاب">2 ركاب</option>
               <option value="3 ركاب">3 ركاب</option>
               <option value="4 ركاب">4 ركاب</option>
-              <option value="عائلة (+5)">عائلة (+5)</option>
+              <option value="__custom__">عدد آخر / عائلة (كتابة يدوياً)</option>
             </select>
+            <input
+              type="text"
+              id="qbGuestsCustom"
+              class="custom-text-input hidden"
+              placeholder="اكتب عدد الركاب..."
+            />
           </div>
 
           <button type="submit" class="btn btn-gold bb-submit">
@@ -151,95 +167,109 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">خطوطنا المباشرة</span>
-        <h2>أبرز خطوط النقل من اليمن إلى السعودية</h2>
-        <p>رحلات منتظمة على مدار الأسبوع عبر حافلات مجهزة بأعلى معايير الراحة</p>
+        <h2 id="routesHeading">أبرز خطوط النقل من اليمن إلى السعودية</h2>
+        <p>اسحب لليمين أو اليسار لاستعراض الخطوط — تتحدث تلقائياً عند عكس الاتجاه</p>
       </div>
 
-      <div class="routes-grid">
-        <article class="route-card">
+      <div class="carousel-track" id="routesTrack">
+        <article class="carousel-slide route-slide" data-yemen="صنعاء" data-saudi="الرياض">
           <div class="route-head">
             <span class="route-tag">رحلات يومية</span>
             <span class="route-class">VIP</span>
           </div>
           <div class="route-cities">
-            <strong>صنعاء</strong>
+            <strong class="city-from">صنعاء</strong>
             <span class="route-arrow">←</span>
-            <strong>الرياض</strong>
+            <strong class="city-to">الرياض</strong>
           </div>
           <p class="route-note">انطلاق منتظم مع مقاعد مريحة وتكييف مركزي واستراحات منظمة.</p>
-          <button
-            type="button"
-            class="btn btn-outline btn-block route-book-btn"
-            data-from="صنعاء"
-            data-to="الرياض"
-          >
+          <button type="button" class="btn btn-outline btn-block route-book-btn">
             احجز هذا الخط
           </button>
         </article>
 
-        <article class="route-card">
+        <article class="carousel-slide route-slide" data-yemen="عدن" data-saudi="جدة / مكة">
           <div class="route-head">
             <span class="route-tag">رحلات يومية</span>
             <span class="route-class">VIP</span>
           </div>
           <div class="route-cities">
-            <strong>عدن</strong>
+            <strong class="city-from">عدن</strong>
             <span class="route-arrow">←</span>
-            <strong>جدة / مكة</strong>
+            <strong class="city-to">جدة / مكة</strong>
           </div>
-          <p class="route-note">نقل مباشر إلى جدة ومكة المكرمة بخدمة متابعة مستمرة حتى الوصول.</p>
-          <button
-            type="button"
-            class="btn btn-outline btn-block route-book-btn"
-            data-from="عدن"
-            data-to="جدة / مكة المكرمة"
-          >
+          <p class="route-note">نقل مباشر إلى جدة ومكة المكرمة مع متابعة مستمرة.</p>
+          <button type="button" class="btn btn-outline btn-block route-book-btn">
             احجز هذا الخط
           </button>
         </article>
 
-        <article class="route-card">
+        <article class="carousel-slide route-slide" data-yemen="تعز" data-saudi="الرياض / جدة">
           <div class="route-head">
             <span class="route-tag">رحلات منتظمة</span>
             <span class="route-class">VIP</span>
           </div>
           <div class="route-cities">
-            <strong>تعز / إب</strong>
+            <strong class="city-from">تعز</strong>
             <span class="route-arrow">←</span>
-            <strong>الرياض / جدة</strong>
+            <strong class="city-to">الرياض / جدة</strong>
           </div>
           <p class="route-note">حافلات حديثة ومجهزة لرحلات العائلات والأفراد بأعلى درجات الأمان.</p>
-          <button
-            type="button"
-            class="btn btn-outline btn-block route-book-btn"
-            data-from="تعز / إب"
-            data-to="الرياض / جدة"
-          >
+          <button type="button" class="btn btn-outline btn-block route-book-btn">
             احجز هذا الخط
           </button>
         </article>
 
-        <article class="route-card">
+        <article class="carousel-slide route-slide" data-yemen="المكلا" data-saudi="الدمام / الرياض">
           <div class="route-head">
             <span class="route-tag">رحلات منتظمة</span>
             <span class="route-class">VIP</span>
           </div>
           <div class="route-cities">
-            <strong>حضرموت</strong>
+            <strong class="city-from">المكلا</strong>
             <span class="route-arrow">←</span>
-            <strong>الدمام / الرياض</strong>
+            <strong class="city-to">الدمام / الرياض</strong>
           </div>
           <p class="route-note">تغطية مباشرة لمناطق الشرقية والرياض مع خدمة شحن الأمانات.</p>
-          <button
-            type="button"
-            class="btn btn-outline btn-block route-book-btn"
-            data-from="المكلا - حضرموت"
-            data-to="الدمام / الرياض"
-          >
+          <button type="button" class="btn btn-outline btn-block route-book-btn">
+            احجز هذا الخط
+          </button>
+        </article>
+
+        <article class="carousel-slide route-slide" data-yemen="سيئون" data-saudi="الرياض / جدة">
+          <div class="route-head">
+            <span class="route-tag">رحلات منتظمة</span>
+            <span class="route-class">VIP</span>
+          </div>
+          <div class="route-cities">
+            <strong class="city-from">سيئون</strong>
+            <span class="route-arrow">←</span>
+            <strong class="city-to">الرياض / جدة</strong>
+          </div>
+          <p class="route-note">انطلاق مباشر من وادي حضرموت إلى الرياض وجدة براحة تامة.</p>
+          <button type="button" class="btn btn-outline btn-block route-book-btn">
+            احجز هذا الخط
+          </button>
+        </article>
+
+        <article class="carousel-slide route-slide" data-yemen="مأرب" data-saudi="الرياض / نجران">
+          <div class="route-head">
+            <span class="route-tag">رحلات يومية</span>
+            <span class="route-class">VIP</span>
+          </div>
+          <div class="route-cities">
+            <strong class="city-from">مأرب</strong>
+            <span class="route-arrow">←</span>
+            <strong class="city-to">الرياض / نجران</strong>
+          </div>
+          <p class="route-note">رحلات سريعة ومباشرة عبر المنفذ بخدمة VIP متكاملة.</p>
+          <button type="button" class="btn btn-outline btn-block route-book-btn">
             احجز هذا الخط
           </button>
         </article>
       </div>
+
+      <div class="carousel-dots" data-for="routesTrack"></div>
     </div>
   </section>
 
@@ -395,18 +425,49 @@
 
   <!-- التذييل -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="logo.png" alt="ريهام اكسبريس" class="footer-logo" />
-        <span>ريهام اكسبريس للنقل الدولي</span>
+    <div class="container footer-grid">
+      <div class="footer-col footer-about-col">
+        <div class="footer-brand">
+          <img src="logo.png" alt="ريهام اكسبريس" class="footer-logo" />
+          <div>
+            <strong>ريهام اكسبريس</strong>
+            <span>للنقل الدولي • اليمن ⇄ السعودية</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          نقل بري دولي آمن ومريح عبر حافلات VIP حديثة ومكيفة، مع التزام تام
+          بالمواعيد وخدمة حجز ومتابعة على مدار الساعة.
+        </p>
       </div>
-      <div class="footer-links">
-        <a href="#home">الرئيسية</a>
-        <a href="#routes">خطوط الرحلات</a>
-        <a href="#services">خدماتنا</a>
-        <a href="#about">عن الشركة</a>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#routes">خطوط الرحلات</a></li>
+          <li><a href="#gallery">معرض الصور والفيديو</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#about">عن الشركة</a></li>
+        </ul>
       </div>
-      <p class="footer-copy">© 2026 ريهام اكسبريس للنقل الدولي. جميع الحقوق محفوظة.</p>
+
+      <div class="footer-col">
+        <h4>الحجز والتواصل</h4>
+        <ul class="footer-contact-list">
+          <li>خدمة العملاء: متوفرة 24/7</li>
+          <li>الخطوط: اليمن ⇄ المملكة العربية السعودية</li>
+          <li>
+            <a
+              href="https://wa.me/966920000000"
+              target="_blank"
+              rel="noopener"
+              class="footer-wa-link"
+            >
+              تواصل مباشر عبر واتساب ←
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </footer>
 
@@ -439,13 +500,13 @@
       </button>
     </div>
     <div class="cal-weekdays">
-      <span>أحد</span>
-      <span>إثن</span>
-      <span>ثلا</span>
-      <span>أرب</span>
-      <span>خمي</span>
-      <span>جمع</span>
-      <span>سبت</span>
+      <span>الأحد</span>
+      <span>الإثنين</span>
+      <span>الثلاثاء</span>
+      <span>الأربعاء</span>
+      <span>الخميس</span>
+      <span>الجمعة</span>
+      <span>السبت</span>
     </div>
     <div class="cal-days" id="calDays"></div>
   </div>
