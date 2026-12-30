@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // رقم واتساب المكتب (عدّله لرقم المكتب الفعلي بصيغة دولية بدون +)
-  const WHATSAPP_NUMBER = '966920000000';
+  // رقم واتساب المكتب (السعودية: 0535437868)
+  const WHATSAPP_NUMBER = '966535437868';
 
   function buildWhatsappMessage({
     from = 'صنعاء',
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const qbToLabel = document.getElementById('qbToLabel');
   const qbGuests = document.getElementById('qbGuests');
   const qbGuestsCustom = document.getElementById('qbGuestsCustom');
-  const directionLabel = document.getElementById('directionLabel');
+  const dirTabs = document.querySelectorAll('.dir-tab');
   const swapDirectionBtn = document.getElementById('swapDirectionBtn');
   const quickBookForm = document.getElementById('quickBookForm');
 
@@ -100,6 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     customOpt.value = '__custom__';
     customOpt.textContent = 'أخرى (اكتب المدينة يدوياً)';
     selectEl.appendChild(customOpt);
+    if (selectEl._syncCustomSelect) selectEl._syncCustomSelect();
   }
 
   function toggleCustomInput(selectEl, inputEl) {
@@ -110,16 +111,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderDirection() {
+    dirTabs.forEach((tab) => {
+      const active =
+        (isYemenToSaudi && tab.dataset.dir === 'y2s') ||
+        (!isYemenToSaudi && tab.dataset.dir === 's2y');
+      tab.classList.toggle('active', active);
+    });
+
     if (isYemenToSaudi) {
-      directionLabel.textContent = 'اتجاه الرحلة: من اليمن إلى السعودية';
-      qbFromLabel.textContent = 'مدينة المغادرة (اليمن)';
-      qbToLabel.textContent = 'مدينة الوصول (السعودية)';
+      qbFromLabel.textContent = 'من (اليمن)';
+      qbToLabel.textContent = 'إلى (السعودية)';
       populateCitySelect(qbFrom, YEMEN_CITIES);
       populateCitySelect(qbTo, SAUDI_CITIES);
     } else {
-      directionLabel.textContent = 'اتجاه الرحلة: من السعودية إلى اليمن';
-      qbFromLabel.textContent = 'مدينة المغادرة (السعودية)';
-      qbToLabel.textContent = 'مدينة الوصول (اليمن)';
+      qbFromLabel.textContent = 'من (السعودية)';
+      qbToLabel.textContent = 'إلى (اليمن)';
       populateCitySelect(qbFrom, SAUDI_CITIES);
       populateCitySelect(qbTo, YEMEN_CITIES);
     }
@@ -127,6 +133,108 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleCustomInput(qbTo, qbToCustom);
     syncRouteSlidesDirection();
   }
+
+  dirTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const wantY2S = tab.dataset.dir === 'y2s';
+      if (wantY2S !== isYemenToSaudi) {
+        isYemenToSaudi = wantY2S;
+        renderDirection();
+      }
+    });
+  });
+
+  // 2b. القوائم المنسدلة المخصصة ضمن الواجهة (بديل قائمة المتصفح)
+  function enhanceSelect(selectEl) {
+    if (!selectEl || selectEl.dataset.enhanced) return;
+    selectEl.dataset.enhanced = '1';
+    selectEl.tabIndex = -1;
+    selectEl.classList.add('native-select-hidden');
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'c-select';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'c-select-trigger';
+
+    const labelSpan = document.createElement('span');
+    trigger.appendChild(labelSpan);
+
+    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevron.setAttribute('class', 'c-select-chevron');
+    chevron.setAttribute('width', '16');
+    chevron.setAttribute('height', '16');
+    chevron.setAttribute('viewBox', '0 0 24 24');
+    chevron.setAttribute('fill', 'none');
+    chevron.setAttribute('stroke', 'currentColor');
+    chevron.setAttribute('stroke-width', '2.2');
+    chevron.innerHTML = '<polyline points="6 9 12 15 18 9"></polyline>';
+
+    const menu = document.createElement('div');
+    menu.className = 'c-select-menu';
+
+    wrapper.appendChild(trigger);
+    wrapper.appendChild(chevron);
+    wrapper.appendChild(menu);
+    selectEl.insertAdjacentElement('afterend', wrapper);
+
+    function syncOptions() {
+      menu.innerHTML = '';
+      const currentVal = selectEl.value;
+      const selectedOpt = selectEl.options[selectEl.selectedIndex];
+      labelSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
+
+      Array.from(selectEl.options).forEach((opt) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'c-select-option';
+        if (opt.value === currentVal) item.classList.add('selected');
+        item.textContent = opt.textContent;
+
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectEl.value = opt.value;
+          selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+          syncOptions();
+          wrapper.classList.remove('open');
+        });
+
+        menu.appendChild(item);
+      });
+    }
+
+    selectEl._syncCustomSelect = syncOptions;
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasOpen = wrapper.classList.contains('open');
+      closeAllCustomSelects();
+      if (!wasOpen) {
+        syncOptions();
+        wrapper.classList.add('open');
+      }
+    });
+
+    syncOptions();
+  }
+
+  function closeAllCustomSelects() {
+    document.querySelectorAll('.c-select.open').forEach((el) => {
+      el.classList.remove('open');
+    });
+  }
+
+  enhanceSelect(qbFrom);
+  enhanceSelect(qbTo);
+  enhanceSelect(qbGuests);
+
+  document.addEventListener('click', closeAllCustomSelects);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllCustomSelects();
+  });
+
+  renderDirection();
 
   function syncRouteSlidesDirection() {
     const routesHeading = document.getElementById('routesHeading');
@@ -158,8 +266,6 @@ document.addEventListener('DOMContentLoaded', () => {
     isYemenToSaudi = !isYemenToSaudi;
     renderDirection();
   });
-
-  renderDirection();
 
   quickBookForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -436,6 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCarousel('routesTrack', 5000);
   initCarousel('photosTrack', 3000);
   initCarousel('videosTrack', 0);
+  initCarousel('servicesTrack', 4000);
 
   // نافذة المعاينة المكبرة عند الضغط على الصور أو الفيديوهات النشطة
   const mediaLightbox = document.getElementById('mediaLightbox');

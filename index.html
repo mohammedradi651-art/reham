@@ -33,7 +33,7 @@
         <a href="#about" class="nav-link">عن الشركة</a>
         <a href="#contact" class="nav-link">تواصل معنا</a>
         <a
-          href="https://wa.me/966920000000"
+          href="https://wa.me/966535437868"
           target="_blank"
           rel="noopener"
           class="btn btn-gold mobile-only-cta"
@@ -44,7 +44,7 @@
 
       <div class="nav-actions">
         <a
-          href="https://wa.me/966920000000"
+          href="https://wa.me/966535437868"
           target="_blank"
           rel="noopener"
           class="btn btn-whatsapp-nav desktop-only-cta"
@@ -72,93 +72,112 @@
     <div class="hero-overlay"></div>
     <div class="container hero-container">
       <div class="hero-copy">
-        <span class="hero-badge">النقل الدولي المباشر • اليمن ⇄ السعودية</span>
-        <h1>رحلات نقل دولي آمنة ومريحة<br /><span>من اليمن إلى المملكة العربية السعودية</span></h1>
-        <p class="hero-lead">
-          رحلات يومية منتظمة عبر حافلات VIP حديثة ومكيفة، مع التزام تام
-          بالمواعيد وخدمة حجز فورية عبر واتساب.
-        </p>
+        <h1>نقل دولي<br /><span>بين اليمن والسعودية</span></h1>
+        <p class="hero-lead">حافلات VIP حديثة وحجز فوري عبر واتساب.</p>
       </div>
 
-      <!-- نموذج الحجز السريع -->
+      <!-- نموذج الحجز السريع بتصميم تطبيقات السفر -->
       <form class="booking-bar" id="quickBookForm">
-        <div class="direction-switch">
-          <span class="direction-label" id="directionLabel">اتجاه الرحلة: من اليمن إلى السعودية</span>
-          <button type="button" class="swap-btn" id="swapDirectionBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="17 1 21 5 17 9"></polyline>
-              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-              <polyline points="7 23 3 19 7 15"></polyline>
-              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-            </svg>
-            <span>عكس الاتجاه</span>
+        <!-- شريط اختيار الاتجاه -->
+        <div class="dir-tabs" role="tablist" aria-label="اتجاه الرحلة">
+          <button type="button" class="dir-tab active" data-dir="y2s">
+            <span>اليمن</span>
+            <span class="dir-arrow">←</span>
+            <span>السعودية</span>
+          </button>
+          <button type="button" class="dir-tab" data-dir="s2y">
+            <span>السعودية</span>
+            <span class="dir-arrow">←</span>
+            <span>اليمن</span>
           </button>
         </div>
 
         <div class="booking-bar-fields">
-          <div class="bb-field">
-            <label for="qbFrom" id="qbFromLabel">مدينة المغادرة (اليمن)</label>
-            <select id="qbFrom" required></select>
-            <input
-              type="text"
-              id="qbFromCustom"
-              class="custom-text-input hidden"
-              placeholder="اكتب اسم المدينة..."
-            />
-          </div>
-
-          <div class="bb-field">
-            <label for="qbTo" id="qbToLabel">مدينة الوصول (السعودية)</label>
-            <select id="qbTo" required></select>
-            <input
-              type="text"
-              id="qbToCustom"
-              class="custom-text-input hidden"
-              placeholder="اكتب اسم المدينة..."
-            />
-          </div>
-
-          <div class="bb-field">
-            <label for="qbDate">تاريخ السفر</label>
-            <div class="date-input-wrap">
+          <!-- حقل من / إلى المتصل مع زر العكس -->
+          <div class="route-pair">
+            <div class="bb-field">
+              <label id="qbFromLabel">من (اليمن)</label>
+              <select id="qbFrom" required></select>
               <input
                 type="text"
-                id="qbDate"
-                class="custom-date-input"
-                placeholder="اختر التاريخ"
-                readonly
+                id="qbFromCustom"
+                class="custom-text-input hidden"
+                placeholder="اكتب اسم المدينة..."
               />
-              <svg class="date-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </div>
+
+            <button type="button" class="pair-swap-btn" id="swapDirectionBtn" aria-label="عكس الاتجاه">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
               </svg>
+            </button>
+
+            <div class="bb-field">
+              <label id="qbToLabel">إلى (السعودية)</label>
+              <select id="qbTo" required></select>
+              <input
+                type="text"
+                id="qbToCustom"
+                class="custom-text-input hidden"
+                placeholder="اكتب اسم المدينة..."
+              />
             </div>
           </div>
 
-          <div class="bb-field">
-            <label for="qbGuests">عدد الركاب</label>
-            <select id="qbGuests">
-              <option value="1 راكب">1 راكب</option>
-              <option value="2 ركاب">2 ركاب</option>
-              <option value="3 ركاب">3 ركاب</option>
-              <option value="4 ركاب">4 ركاب</option>
-              <option value="__custom__">عدد آخر / عائلة (كتابة يدوياً)</option>
-            </select>
-            <input
-              type="text"
-              id="qbGuestsCustom"
-              class="custom-text-input hidden"
-              placeholder="اكتب عدد الركاب..."
-            />
+          <!-- صف التاريخ وعدد الركاب -->
+          <div class="meta-pair">
+            <div class="bb-field">
+              <label for="qbDate">تاريخ السفر</label>
+              <div class="date-input-wrap">
+                <input
+                  type="text"
+                  id="qbDate"
+                  class="custom-date-input"
+                  placeholder="اختر التاريخ"
+                  readonly
+                />
+                <svg class="date-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+            </div>
+
+            <div class="bb-field">
+              <label>عدد الركاب</label>
+              <select id="qbGuests">
+                <option value="1 راكب">1 راكب</option>
+                <option value="2 ركاب">2 ركاب</option>
+                <option value="3 ركاب">3 ركاب</option>
+                <option value="4 ركاب">4 ركاب</option>
+                <option value="__custom__">عدد آخر (يدوي)</option>
+              </select>
+              <input
+                type="text"
+                id="qbGuestsCustom"
+                class="custom-text-input hidden"
+                placeholder="اكتب العدد..."
+              />
+            </div>
           </div>
 
           <button type="submit" class="btn btn-gold bb-submit">
-            <span>احجز عبر واتساب</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.53 0 .2 5.32.2 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.85 11.85 0 0 0 5.7 1.45h.01c6.54 0 11.87-5.33 11.87-11.87 0-3.17-1.24-6.15-3.43-8.43z"/></svg>
+            <span>احجز رحلتك عبر واتساب</span>
           </button>
         </div>
       </form>
+    </div>
+    <div class="hero-curve" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+        <path d="M0,20 C360,68 1080,68 1440,20 L1440,64 L0,64 Z" fill="#faf9f6"></path>
+        <path d="M0,20 C360,68 1080,68 1440,20" fill="none" stroke="#b88d47" stroke-width="2.5" opacity="0.7"></path>
+      </svg>
     </div>
   </section>
 
@@ -338,8 +357,8 @@
         <h2>لماذا تختار ريهام اكسبريس للنقل الدولي؟</h2>
       </div>
 
-      <div class="services-grid">
-        <div class="srv-card">
+      <div class="carousel-track" id="servicesTrack">
+        <div class="carousel-slide service-slide">
           <div class="srv-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M3 12h18"/></svg>
           </div>
@@ -347,7 +366,7 @@
           <p>مقاعد مريحة بمسافات واسعة، تكييف قوي، وخدمة متكاملة طوال الطريق.</p>
         </div>
 
-        <div class="srv-card">
+        <div class="carousel-slide service-slide">
           <div class="srv-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
@@ -355,7 +374,7 @@
           <p>مواعيد انطلاق دقيقة من المحافظات اليمنية إلى المدن السعودية.</p>
         </div>
 
-        <div class="srv-card">
+        <div class="carousel-slide service-slide">
           <div class="srv-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
           </div>
@@ -363,7 +382,7 @@
           <p>نقل وتوصيل الطرود والأمتعة بأمان تام وسرعة بين اليمن والسعودية.</p>
         </div>
 
-        <div class="srv-card">
+        <div class="carousel-slide service-slide">
           <div class="srv-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
@@ -371,6 +390,8 @@
           <p>سهولة تامة في تأكيد مقعدك والاستفسار عن الرحلات على مدار الساعة.</p>
         </div>
       </div>
+
+      <div class="carousel-dots" data-for="servicesTrack"></div>
     </div>
   </section>
 
@@ -407,19 +428,22 @@
   <!-- تواصل معنا -->
   <section class="section section-white" id="contact">
     <div class="container cta-banner">
-      <div>
-        <span class="eyebrow">تواصل معنا</span>
-        <h2>جاهزون لحجز رحلتك القادمة</h2>
-        <p>تواصل معنا مباشرة عبر واتساب لتأكيد مقعدك أو الاستفسار عن مواعيد الانطلاق.</p>
+      <div class="cta-copy">
+        <span class="cta-pill">متاحون على مدار الساعة 24/7</span>
+        <h2>جاهزون لترتيب رحلتك القادمة</h2>
+        <p>تواصل مباشرة مع فريق الحجوزات لتأكيد مقعدك ومعرفة أقرب موعد انطلاق.</p>
       </div>
-      <a
-        href="https://wa.me/966920000000"
-        target="_blank"
-        rel="noopener"
-        class="btn btn-gold btn-lg"
-      >
-        تواصل عبر واتساب الآن
-      </a>
+      <div class="cta-actions">
+        <a
+          href="https://wa.me/966535437868"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-gold btn-lg cta-wa-btn"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.53 0 .2 5.32.2 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.85 11.85 0 0 0 5.7 1.45h.01c6.54 0 11.87-5.33 11.87-11.87 0-3.17-1.24-6.15-3.43-8.43zM12.08 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.9-9.85 9.9zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+          <span>تواصل عبر واتساب الآن</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -438,6 +462,22 @@
           نقل بري دولي آمن ومريح عبر حافلات VIP حديثة ومكيفة، مع التزام تام
           بالمواعيد وخدمة حجز ومتابعة على مدار الساعة.
         </p>
+        <div class="footer-phones">
+          <a href="tel:+966535437868" class="footer-phone-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <span>السعودية</span>
+              <strong dir="ltr">0535437868</strong>
+            </div>
+          </a>
+          <a href="tel:+967777032030" class="footer-phone-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <span>اليمن</span>
+              <strong dir="ltr">777032030</strong>
+            </div>
+          </a>
+        </div>
       </div>
 
       <div class="footer-col">
@@ -452,28 +492,49 @@
       </div>
 
       <div class="footer-col">
-        <h4>الحجز والتواصل</h4>
-        <ul class="footer-contact-list">
-          <li>خدمة العملاء: متوفرة 24/7</li>
-          <li>الخطوط: اليمن ⇄ المملكة العربية السعودية</li>
-          <li>
-            <a
-              href="https://wa.me/966920000000"
-              target="_blank"
-              rel="noopener"
-              class="footer-wa-link"
-            >
-              تواصل مباشر عبر واتساب ←
-            </a>
-          </li>
-        </ul>
+        <h4>حساباتنا الرسمية</h4>
+        <div class="footer-socials">
+          <a
+            href="https://www.tiktok.com/@saeedsbajafar?_r=1&_t=ZS-9CZmvcHOzDT"
+            target="_blank"
+            rel="noopener"
+            class="social-pill"
+            aria-label="تيك توك"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.69a8.18 8.18 0 0 0 4.78 1.53V6.76a4.85 4.85 0 0 1-1.02-.07z"/>
+            </svg>
+          </a>
+          <a
+            href="https://www.facebook.com/share/1Fg2xN4mJD/"
+            target="_blank"
+            rel="noopener"
+            class="social-pill"
+            aria-label="فيسبوك"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          <a
+            href="https://wa.me/966535437868"
+            target="_blank"
+            rel="noopener"
+            class="social-pill"
+            aria-label="واتساب"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.53 0 .2 5.32.2 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.85 11.85 0 0 0 5.7 1.45h.01c6.54 0 11.87-5.33 11.87-11.87 0-3.17-1.24-6.15-3.43-8.43zM12.08 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.9-9.85 9.9zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
 
   <!-- زر واتساب العائم -->
   <a
-    href="https://wa.me/966920000000"
+    href="https://wa.me/966535437868"
     target="_blank"
     rel="noopener"
     class="floating-whatsapp"
