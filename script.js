@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // رقم واتساب المكتب (السعودية: 0535437868)
-  const WHATSAPP_NUMBER = '966535437868';
+  // رقم واتساب المكتب (اليمن: 777032030)
+  const WHATSAPP_NUMBER = '967777032030';
 
   function buildWhatsappMessage({
     from = 'صنعاء',
